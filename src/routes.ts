@@ -1,6 +1,8 @@
 import { NextFunction, Request, Response, Router } from "express";
 import { Library } from "./models/Library";
 import { Room } from "./models/Room";
+import { authRouter } from "./auth/routes";
+import { favoritesRouter } from "./auth/favoritesRoutes";
 import { parseRoomSearchParams, searchRooms } from "./search/roomSearch";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -10,6 +12,9 @@ const handle = (fn: (req: Request, res: Response) => Promise<void>) =>
   (req: Request, res: Response, next: NextFunction) => fn(req, res).catch(next);
 
 export const router = Router();
+
+router.use("/auth", authRouter);
+router.use("/favorites", favoritesRouter);
 
 router.get("/libraries", handle(async (_req, res) => {
   res.json(await Library.find({ order: { name: "ASC" } }));
