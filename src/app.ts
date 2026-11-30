@@ -3,6 +3,7 @@ dotenv.config();
 
 import express, { Express, Request, Response } from "express";
 import { AppDataSource } from "./data-source";
+import { errorHandler, notFoundHandler } from "./errorHandler";
 import { router } from "./routes";
 import { scheduleSync } from "./sync";
 
@@ -37,16 +38,18 @@ async function createApp(): Promise<Express> {
         status: "healthy",
         database: "Connected",
       });
-    } catch (error: any) {
+    } catch (error: unknown) {
+      console.error("Health check failed:", error);
       res.status(500).json({
         status: "error",
         database: "Not connected",
-        error: error.message,
       });
     }
   });
 
   app.use(router);
+  app.use(notFoundHandler);
+  app.use(errorHandler);
 
   app.listen(port, () => {
     console.log(`Booked backend server running on http://localhost:${port}`);
