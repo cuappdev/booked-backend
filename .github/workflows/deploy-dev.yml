@@ -1,11 +1,10 @@
 name: Deploy to dev
 
-# Manual only until booked-backend has a server, Docker Hub repo and secrets
-# (see the README's Deployment section). Then uncomment push to deploy on
-# every merge to `main`.
+# Deploys to the dev droplet on every merge to `main`, and can also be run
+# manually from the Actions tab.
 on:
-  # push:
-  #   branches: [main]
+  push:
+    branches: [main]
   workflow_dispatch:
 
 jobs:

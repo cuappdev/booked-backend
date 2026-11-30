@@ -1,11 +1,10 @@
 name: Deploy to prod
 
-# Manual only until booked-backend has a server, Docker Hub repo and secrets
-# (see the README's Deployment section). Then uncomment push to deploy on
-# every merge to `release`.
+# Deploys to the prod droplet on every push to `release`, and can also be run
+# manually from the Actions tab.
 on:
-  # push:
-  #   branches: [release]
+  push:
+    branches: [release]
   workflow_dispatch:
 
 jobs:
